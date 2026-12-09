@@ -6,8 +6,16 @@ license = "MIT"
 
 [dependencies]
 anyhow = "1.0"
+thiserror = "2.0.21"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+caps = "0.5.6"
+libc = "0.2.191"
+
+[dev-dependencies]
+libc = "0.2.191"
 
 [lints.rust]
 unsafe_code = "warn"
